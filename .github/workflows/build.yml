@@ -1,0 +1,26 @@
+name: Java CI - Validacion de Compilacion
+
+on:
+  push:
+    branches: [ "development", "main" ]
+  pull_request:
+    branches: [ "development", "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 1. Descargar el codigo del repositorio
+      uses: actions/checkout@v4
+
+    - name: 2. Configurar el entorno JDK de Java
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: 3. Compilar todas las clases Java del proyecto
+      run: |
+        mkdir -p bin
+        javac -d bin $(find src -name "*.java")

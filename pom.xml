@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 1. Padre de Spring Boot: maneja las versiones de las librerías automáticamente -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/> 
+    </parent>
+
+    <!-- 2. Datos de tu proyecto -->
+    <groupId>SistemaAsesorias</groupId>
+    <artifactId>SistemaAsesorias</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>SistemaAsesorias</name>
+    <description>Proyecto de Asesorías en Java Web con Spring Boot</description>
+
+    <!-- 3. Versión de Java configurada en tu Eclipse -->
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+    <!-- 4. Dependencias del sistema (Servidor Web + herramientas) -->
+    <dependencies>
+        <!-- Levanta el servidor Tomcat embebido y habilita las rutas REST/Controller -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Dependencia para soporte de pruebas en Spring -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- 5. Plugin para empaquetar y ejecutar la aplicación Spring Boot -->
+<build>
+        <!-- Le indicamos a Maven exactamente dónde está tu código -->
+        <sourceDirectory>src</sourceDirectory>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

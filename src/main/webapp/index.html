@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Asesorías</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 420px; margin: auto; }
+        .oculto { display: none; }
+        .campo { margin-bottom: 15px; }
+        .campo label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .campo input, .campo select { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .btn-danger { background-color: #dc3545; }
+        nav ul { list-style-type: none; padding: 0; }
+        nav ul li { display: inline; margin-right: 15px; }
+        nav ul li a { text-decoration: none; color: #007bff; font-weight: bold; cursor: pointer; }
+        .seccion { margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .res { margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. LOGIN -->
+    <div id="pantalla-login" class="card">
+        <h2>Iniciar Sesión</h2>
+        <form id="formLogin">
+            <div class="campo"><label>Usuario:</label><input type="text" id="usuario" required></div>
+            <div class="campo"><label>Contraseña:</label><input type="password" id="password" required></div>
+            <button type="submit" style="width: 100%;">Entrar</button>
+        </form>
+        <div id="mensajeError" style="color: red; margin-top: 10px;"></div>
+    </div>
+
+    <!-- 2. MENÚ PRINCIPAL -->
+    <div id="pantalla-menu" class="oculto">
+        <h2>Bienvenido al Sistema de Asesorías</h2>
+        <nav>
+            <ul>
+                <li><a onclick="mostrarSeccion('sec-registrar')">Registrar Alumno</a></li> 
+                <li><a onclick="mostrarSeccion('sec-crear-grupo')">Crear Grupo</a></li> 
+                <li><a onclick="mostrarSeccion('sec-asignar')">Asignar Grupo</a></li> 
+                <li><a onclick="mostrarSeccion('sec-pagos')">Capturar Pagos</a></li>
+            </ul>
+        </nav>
+        <hr>
+
+        <!-- SECCIÓN 1: REGISTRAR ALUMNO -->
+        <div id="sec-registrar" class="seccion oculto">
+            <h3>Registrar Alumno (Model: Alumno)</h3>
+            <div class="campo"><label>Nombre Completo:</label><input type="text" id="reg-nombre"></div>
+            <div class="campo"><label>Teléfono:</label><input type="text" id="reg-tel"></div>
+            <div class="campo"><label>Correo:</label><input type="email" id="reg-correo"></div>
+            <div class="campo">
+                <label>Nivel Escolar (Enum NivelEscolar):</label>
+                <select id="reg-nivel">
+                    <option value="PRIMARIA">Primaria</option>
+                    <option value="SECUNDARIA">Secundaria</option>
+                    <option value="PREPARATORIA">Preparatoria</option>
+                    <option value="FACULTAD">Facultad</option>
+                </select>
+            </div>
+            <div class="campo"><label>Escuela:</label><input type="text" id="reg-escuela"></div>
+            <div class="campo">
+                <label>Curso de Interés (Enum TipoCurso):</label>
+                <select id="reg-curso">
+                    <option value="INDIVIDUAL">Individual</option>
+                    <option value="CURSO_PREPA">Curso a Prepa</option>
+                    <option value="CURSO_FACULTAD">Curso Facultad</option>
+                    <option value="TOEFL">TOEFL</option>
+                </select>
+            </div>
+            <button onclick="guardarAlumno()">Guardar Alumno</button>
+            <div id="resAlumno" class="res"></div>
+        </div>
+
+        <!-- SECCIÓN 2: CREAR GRUPO -->
+        <div id="sec-crear-grupo" class="seccion oculto">
+            <h3>Crear Grupo (Model: Grupo)</h3>
+            <div class="campo"><label>ID Grupo:</label><input type="text" id="grp-id" placeholder="GRP-001"></div>
+            <div class="campo"><label>Nombre Grupo:</label><input type="text" id="grp-nombre" placeholder="Prepa Feb-Jun 2026"></div>
+            <div class="campo">
+                <label>Tipo de Curso (Enum TipoCurso):</label>
+                <select id="grp-curso">
+                    <option value="INDIVIDUAL">Individual</option>
+                    <option value="CURSO_PREPA">Curso a Prepa</option>
+                    <option value="CURSO_FACULTAD">Curso Facultad</option>
+                    <option value="TOEFL">TOEFL</option>
+                </select>
+            </div>
+            <button onclick="guardarGrupo()">Crear Grupo</button>
+            <div id="resGrupo" class="res"></div>
+        </div>
+
+        <!-- SECCIÓN 3: ASIGNAR GRUPO -->
+        <div id="sec-asignar" class="seccion oculto">
+            <h3>Asignar Alumnos (Controller: AsignadorGrupo)</h3>
+            <div class="campo"><label>Seleccionar Alumno:</label><select id="asig-alumno"></select></div>
+            <div class="campo"><label>Seleccionar Grupo:</label><select id="asig-grupo"></select></div>
+            <button onclick="ejecutarAsignacion()">Asignar a Grupo</button>
+            <div id="resAsignar" class="res"></div>
+        </div>
+
+        <!-- SECCIÓN 4: CAPTURAR PAGOS -->
+        <div id="sec-pagos" class="seccion oculto">
+            <h3>Capturar Pagos de Alumno</h3>
+            <div class="campo"><label>Seleccionar Alumno:</label><select id="pago-alumno"></select></div>
+            <div class="campo"><label>Monto ($):</label><input type="number" id="pago-monto" placeholder="1500.00"></div>
+            <div class="campo"><label>Concepto:</label><input type="text" id="pago-concepto" placeholder="Inscripción / Colegiatura"></div>
+            <button onclick="guardarPago()">Registrar Pago</button>
+            <div id="resPago" class="res"></div>
+        </div>
+
+        <br>
+        <button onclick="cerrarSesion()" class="btn-danger">Cerrar Sesión</button>
+    </div>
+
+    <script>
+        // Login
+        document.getElementById("formLogin").addEventListener("submit", function(e) {
+            e.preventDefault();
+            if (document.getElementById("usuario").value === "admin" && document.getElementById("password").value === "12345") {
+                document.getElementById("pantalla-login").classList.add("oculto");
+                document.getElementById("pantalla-menu").classList.remove("oculto");
+            } else {
+                document.getElementById("mensajeError").innerText = "Credenciales incorrectas";
+            }
+        });
+
+        // Navegación
+        function mostrarSeccion(id) {
+            document.querySelectorAll('.seccion').forEach(div => div.classList.add('oculto'));
+            document.getElementById(id).classList.remove('oculto');
+            if (id === 'sec-asignar' || id === 'sec-pagos') actualizarSelects();
+        }
+
+        // Cargar combos dinámicamente desde el backend
+        function actualizarSelects() {
+            fetch("./obtenerOpciones")
+                .then(r => r.json())
+                .then(data => {
+                    const selAlumnosAsig = document.getElementById("asig-alumno");
+                    const selAlumnosPago = document.getElementById("pago-alumno");
+                    const selGrupos = document.getElementById("asig-grupo");
+
+                    selAlumnosAsig.innerHTML = selAlumnosPago.innerHTML = selGrupos.innerHTML = "";
+
+                    data.alumnos.forEach(a => {
+                        selAlumnosAsig.innerHTML += `<option value="${a.index}">${a.nombre}</option>`;
+                        selAlumnosPago.innerHTML += `<option value="${a.index}">${a.nombre}</option>`;
+                    });
+
+                    data.grupos.forEach(g => {
+                        selGrupos.innerHTML += `<option value="${g.index}">${g.nombre}</option>`;
+                    });
+                });
+        }
+
+        // 1. Guardar Alumno
+        function guardarAlumno() {
+            const body = new URLSearchParams({
+                nombre: document.getElementById("reg-nombre").value,
+                telefono: document.getElementById("reg-tel").value,
+                correo: document.getElementById("reg-correo").value,
+                nivelEscolar: document.getElementById("reg-nivel").value,
+                escuela: document.getElementById("reg-escuela").value,
+                tipoCurso: document.getElementById("reg-curso").value,
+                tutorNombre: "Tutor", tutorTelefono: "81000000", tutorCorreo: "tutor@mail.com"
+            });
+            fetch("./registrarAlumno", { method: "POST", body }).then(r => r.json()).then(d => {
+                document.getElementById("resAlumno").innerText = d.mensaje;
+            });
+        }
+
+        // 2. Crear Grupo
+        function guardarGrupo() {
+            const body = new URLSearchParams({
+                idGrupo: document.getElementById("grp-id").value,
+                nombreGrupo: document.getElementById("grp-nombre").value,
+                tipoCurso: document.getElementById("grp-curso").value
+            });
+            fetch("./crearGrupo", { method: "POST", body }).then(r => r.json()).then(d => {
+                document.getElementById("resGrupo").innerText = d.mensaje;
+            });
+        }
+
+        // 3. Asignar Grupo
+        function ejecutarAsignacion() {
+            const body = new URLSearchParams({
+                indexAlumno: document.getElementById("asig-alumno").value,
+                indexGrupo: document.getElementById("asig-grupo").value
+            });
+            fetch("./asignarGrupo", { method: "POST", body }).then(r => r.json()).then(d => {
+                document.getElementById("resAsignar").innerText = d.mensaje;
+            });
+        }
+
+        // 4. Capturar Pago
+        function guardarPago() {
+            const body = new URLSearchParams({
+                indexAlumno: document.getElementById("pago-alumno").value,
+                monto: document.getElementById("pago-monto").value,
+                concepto: document.getElementById("pago-concepto").value
+            });
+            fetch("./capturarPago", { method: "POST", body }).then(r => r.json()).then(d => {
+                document.getElementById("resPago").innerText = d.mensaje;
+            });
+        }
+
+        function cerrarSesion() {
+            document.getElementById("pantalla-menu").classList.add("oculto");
+            document.getElementById("pantalla-login").classList.remove("oculto");
+        }
+    </script>
+</body>
+</html>

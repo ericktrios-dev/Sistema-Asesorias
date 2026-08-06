@@ -118,7 +118,13 @@ El administrador del sistema cuenta con acceso preferencial para:
 
 ## Roadmap
 
-* [ ] Persistencia de Datos (BD): Migración del almacenamiento estático (DataStore) hacia una base de datos relacional MySQL / PostgreSQL mediante JDBC o JPA/Hibernate.
-* [ ] Módulo Pago.java en Model: Implementación completa del modelo de entidad para transacciones de pago con historial y emisión de recibos.
-* [ ] Módulo de Autenticación Avanzado: Implementación de cifrado de contraseñas y sesiones con HttpSession o Tokens JWT.
-* [ ] Exportación de Reportes: Generación de listas de asistencia por grupo y reportes financieros en formato PDF/Excel.
+
+*  **1era Fase** - 2 meses – creación del código y el entorno, y pruebas de funcionamiento
+     * Sem1 – Estructura Base y Entidades – Clase implementadas (Alumno, Tutor, Inscripción, Cliente)
+     * Sem2 – Captura de Pago y estado de cuenta – Modulo de pago creado y sigue pendiente el módulo para generar histórico de pagos.
+     * Sem3 – Persistencia en Memoria y Módulos de Búsqueda.
+     * Sem4 – Estabilización, Pruebas 
+
+* **2da Fase** 
+       * Agregar un módulo para obtener la lista de alumnos inscritos en un curso para poder realizar prospectación  
+        * Integrar modulo de facturación en caso de ser requerido.
